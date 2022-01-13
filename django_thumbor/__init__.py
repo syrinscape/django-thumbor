@@ -71,11 +71,14 @@ def _handle_url_field(url):
     return url
 
 
-def generate_url(image_url, alias=None, **kwargs):
+def generate_url(image_url, alias=None, escape=False, **kwargs):
     image_url = _handle_empty(image_url)
     image_url = _handle_url_field(image_url)
     image_url = _handle_relative(image_url)
     image_url = _remove_schema(image_url)
+
+    if escape:
+        image_url = quote(image_url, safe='')
 
     if alias:
         if alias not in conf.THUMBOR_ALIASES:
