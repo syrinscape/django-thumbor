@@ -160,3 +160,8 @@ class TestURLFixing(TestCase):
     def test_should_remove_the_scheme_from_external_images(self):
         self.assertURLEquals('http://some.domain.com/path/image.jpg',
                              'some.domain.com/path/image.jpg')
+
+    def test_should_preserve_percent_encoded_http_scheme(self):
+        self.assertURLEquals(
+            'http%3A//some.domain.com/path/image.jpg',
+            'http%3A//some.domain.com/path/image.jpg')
